@@ -1,0 +1,175 @@
+<!doctype html><html><head><meta charset='utf-8'><title>SA Macro Dashboard</title><style>
+:root{--navy:#1F3864;--ink:#1f2328;--muted:#6b7280;--line:#e2e8f0;--s0:#f4f6f9;--s1:#eef2f7;--s2:#ffffff;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--s0);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.db{max-width:1180px;margin:0 auto;padding-bottom:16px}
+.topbar{background:var(--navy);padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.topbar-title{color:#fff;font-size:14px;font-weight:600}.topbar-time{color:#BDD7EE;font-size:10px}
+.kpi-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:10px 12px}
+.kpi{background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;position:relative;overflow:hidden}
+.kpi-bar{position:absolute;top:0;left:0;right:0;height:3px}.kpi-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.kpi-val{font-size:20px;font-weight:600}.kpi-delta{font-size:9px;color:var(--muted);margin-top:3px}
+.row1{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;padding:0 12px 8px}
+.row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 12px 8px}
+.row3{display:grid;grid-template-columns:1.1fr 1fr 0.9fr;gap:8px;padding:0 12px 8px}
+.row4{padding:0 12px 8px}
+.spot-strip{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:0 12px 8px;padding:7px 11px;background:#0f2a1e;border:1px solid #1baf7a;border-radius:8px}
+.spot-tag{font-size:9px;font-weight:700;color:#1baf7a;letter-spacing:.5px}
+.spot-item{font-size:12px;color:#eafff6}.spot-item b{color:#9fe8cb;font-weight:600;margin-right:4px}
+.spot-date{font-size:9px;color:#6fae95;margin-left:5px}
+.spot-asof{font-size:9px;color:#6fae95;margin-left:auto}
+.tv-live{margin:0 12px 8px;padding:5px 11px;background:#0f2a1e;border:1px solid #1baf7a;border-radius:8px}
+.tv-tag{font-size:9px;font-weight:700;color:#1baf7a;letter-spacing:.5px;display:block;margin-bottom:2px}
+.row5{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 12px 8px}
+.mini-val{font-size:22px;font-weight:600;line-height:1.1;margin-bottom:4px}
+.panel{background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:11px 13px}
+.ptitle{font-size:10px;font-weight:600;color:var(--navy);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px}
+.leg-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}.leg-item{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--muted)}
+.leg-sq{width:9px;height:9px;border-radius:2px}
+.cpi-stack{display:flex;flex-direction:column;gap:4px}.cpi-row{display:flex;align-items:center;gap:6px;font-size:10px}
+.cpi-name{width:110px;color:var(--muted);flex-shrink:0}.cpi-bar-bg{flex:1;height:11px;background:var(--s1);border-radius:3px;overflow:hidden}
+.cpi-fill{height:100%;border-radius:3px}.cpi-val{width:48px;text-align:right;font-weight:600}.cpi-driver{width:92px;font-size:9px;color:var(--muted)}
+.stat{background:var(--s1);border-radius:6px;padding:6px 9px;margin-top:8px}.stat-lbl{font-size:9px;color:var(--muted)}.stat-val{font-size:16px;font-weight:600}
+.fci-num{font-size:34px;font-weight:600;text-align:center;line-height:1.1}
+.scen-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}.scen{border-radius:6px;padding:7px 4px;text-align:center;font-size:9px;font-weight:600}
+.scen-v{font-size:15px;margin-top:2px}.scen-bull{background:#E2EFDA;color:#375623}.scen-base{background:#BDD7EE;color:#1F3864}.scen-bear{background:#FCE4D6;color:#9C0006}
+.unc-row{display:flex;flex-direction:column;gap:4px;margin-top:4px}.unc-item{display:flex;align-items:center;gap:6px;font-size:10px}
+.unc-lbl{width:82px;color:var(--muted)}.unc-bg{flex:1;height:8px;background:var(--s1);border-radius:3px;overflow:hidden}.unc-fill{height:100%;border-radius:3px}.unc-pct{width:28px;text-align:right;font-weight:600}
+.glob-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}.g-item{display:flex;justify-content:space-between;padding:4px 7px;background:var(--s1);border-radius:5px;font-size:10px}
+.g-name{color:var(--muted)}.g-val{font-weight:600}.g-ext{background:#FFF8E6}
+.sec-head{font-size:9px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:8px 0 4px}
+.ext-tag{font-size:7px;background:#C9A227;color:#1F3864;padding:1px 4px;border-radius:6px;font-weight:700;vertical-align:middle}
+.risk-row{display:flex;justify-content:space-between;padding:5px 8px;border-radius:5px;font-size:10px;margin-bottom:3px;font-weight:500}
+.risk-ok{background:#E2EFDA;color:#375623}.risk-warn{background:#FFF2CC;color:#7F6000}.risk-crit{background:#FCE4D6;color:#9C0006}
+.note{font-size:9px;color:var(--muted);line-height:1.45;margin-top:5px}.divider{height:1px;background:var(--line);margin:7px 0}
+.footer{font-size:9px;color:var(--muted);padding:4px 14px;line-height:1.5}.footer code{background:var(--s1);padding:1px 4px;border-radius:3px}
+</style></head><body><div class="db">
+<div class="topbar"><div class="topbar-title">🇿🇦 SA Macro Model — Dashboard (live model output)</div>
+<div class="topbar-time">as of 2026-12-15 · GDP forecast origin 2026-04-01 · honest / vintage-correct</div></div>
+
+<div class="kpi-row"><div class="kpi"><div class="kpi-bar" style="background:#2a78d6"></div><div class="kpi-label">GDP growth (y/y)</div><div class="kpi-val">1.1%</div><div class="kpi-delta">latest actual · Q3 2026</div></div><div class="kpi"><div class="kpi-bar" style="background:#eda100"></div><div class="kpi-label">CPI headline</div><div class="kpi-val">5.4%</div><div class="kpi-delta">5-component stack</div></div><div class="kpi"><div class="kpi-bar" style="background:#1baf7a"></div><div class="kpi-label">Core CPI</div><div class="kpi-val">4.9%</div><div class="kpi-delta">core non-tradables</div></div><div class="kpi"><div class="kpi-bar" style="background:#1F3864"></div><div class="kpi-label">Repo rate</div><div class="kpi-val">7.25%</div><div class="kpi-delta">SARB policy rate</div></div><div class="kpi"><div class="kpi-bar" style="background:#e87ba4"></div><div class="kpi-label">FCI score</div><div class="kpi-val">-0.44</div><div class="kpi-delta">financial conditions</div></div><div class="kpi"><div class="kpi-bar" style="background:#888780"></div><div class="kpi-label">Rand / USD</div><div class="kpi-val">R16.85</div><div class="kpi-delta">monthly avg</div></div></div>
+<div class="tv-live"><span class="tv-tag">● LIVE · TradingView</span>
+<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{"symbols":[{"proName":"FX_IDC:USDZAR","title":"USD/ZAR"},{"proName":"TVC:GOLD","title":"Gold"},{"proName":"TVC:PLATINUM","title":"Platinum"},{"proName":"TVC:UKOIL","title":"Brent"},{"proName":"TVC:SILVER","title":"Silver"}],"showSymbolLogo":true,"colorTheme":"dark","isTransparent":true,"displayMode":"compact","locale":"en"}
+</script></div></div>
+
+<div class="row1">
+  <div class="panel">
+    <div class="ptitle">GDP growth — forward forecast (q/q SAAR, %)</div>
+    <div class="leg-row"><span class="leg-item"><span class="leg-sq" style="background:#888780"></span>Actual</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#2a78d6"></span>Forecast median</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#85B7EB"></span>50%</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#E6F1FB"></span>90%</span></div>
+    <div style="position:relative;height:200px"><canvas id="fanC"></canvas></div>
+    <div class="note">Nowcast → mean-reversion to 1.7% (persistence -0.42); bands = ex-COVID OOS error (σ=2.40), widening with horizon. Factor model beats AR(1) OOS.</div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">CPI inflation — forecast (headline y/y, %)</div>
+    <div class="leg-row"><span class="leg-item"><span class="leg-sq" style="background:#888780"></span>Actual</span><span class="leg-item"><span class="leg-sq" style="background:#eda100"></span>Headline f/c</span><span class="leg-item"><span class="leg-sq" style="background:#1baf7a"></span>Core</span><span class="leg-item"><span class="leg-sq" style="background:#F6E6BE"></span>80%</span></div><div style="position:relative;height:150px"><canvas id="cpiC"></canvas></div><div class="sec-head">Latest component stack</div>
+    <div class="cpi-stack"><div class="cpi-row"><span class="cpi-name">Food &amp; bev</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:5%;background:#2a78d6"></div></div><span class="cpi-val">1.2%</span><span class="cpi-driver">Agri + rand</span></div><div class="cpi-row"><span class="cpi-name">Fuel &amp; energy</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:100%;background:#2a78d6"></div></div><span class="cpi-val">27.9%</span><span class="cpi-driver">Brent + USD/ZAR</span></div><div class="cpi-row"><span class="cpi-name">Administered</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:52%;background:#2a78d6"></div></div><span class="cpi-val">13.0%</span><span class="cpi-driver">NERSA tariffs</span></div><div class="cpi-row"><span class="cpi-name">Core tradables</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:7%;background:#2a78d6"></div></div><span class="cpi-val">1.7%</span><span class="cpi-driver">Import passthru</span></div><div class="cpi-row"><span class="cpi-name">Core non-tradables</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:20%;background:#2a78d6"></div></div><span class="cpi-val">4.9%</span><span class="cpi-driver">Demand / wages</span></div></div>
+    <div class="note">Forecast from 2026-11 · Conditional on drivers (rand, Brent, fuel levy, global PPI, PMI, repo) held flat; 80% bands = stack ex-COVID OOS RMSE × sqrt(horizon).</div>
+  </div>
+</div>
+
+<div class="row2">
+  <div class="panel"><div class="ptitle">Financial conditions index</div>
+    <div class="fci-num" style="color:#e34948">-0.44</div>
+    <div class="note" style="text-align:center">tight · components: credit_growth, fx_volatility, inflation_surprise, sovereign_spread, term_premium</div>
+    <div style="position:relative;height:90px;margin-top:6px"><canvas id="fciC"></canvas></div>
+  </div>
+  <div class="panel"><div class="ptitle">Scenarios — next quarter (q/q SAAR)</div>
+    <div class="scen-grid">
+      <div class="scen scen-bull"><div>BULL</div><div class="scen-v">+5.3%</div></div>
+      <div class="scen scen-base"><div>BASE</div><div class="scen-v">+2.9%</div></div>
+      <div class="scen scen-bear"><div>BEAR</div><div class="scen-v">+0.5%</div></div>
+    </div>
+    <div class="ptitle" style="margin-top:10px">Uncertainty decomposition</div>
+    <div class="unc-row"><div class="unc-item"><span class="unc-lbl">Statistical</span><div class="unc-bg"><div class="unc-fill" style="width:70%;background:#2a78d6"></div></div><span class="unc-pct">70%</span></div><div class="unc-item"><span class="unc-lbl">Model</span><div class="unc-bg"><div class="unc-fill" style="width:3%;background:#4a3aa7"></div></div><span class="unc-pct">3%</span></div><div class="unc-item"><span class="unc-lbl">Data revision</span><div class="unc-bg"><div class="unc-fill" style="width:0%;background:#eda100"></div></div><span class="unc-pct">0%</span></div><div class="unc-item"><span class="unc-lbl">Event risk</span><div class="unc-bg"><div class="unc-fill" style="width:27%;background:#e34948"></div></div><span class="unc-pct">27%</span></div></div>
+    <div class="note">Data-revision bucket 0% until multi-vintage history accrues.</div>
+  </div>
+  <div class="panel"><div class="ptitle">Repo rate — forward path (%)</div>
+    <div class="fci-num" style="color:#1F3864;font-size:24px">7.25%</div>
+    <div class="leg-row" style="justify-content:center;margin-top:2px"><span class="leg-item"><span class="leg-sq" style="background:#1F3864"></span>Repo</span><span class="leg-item"><span class="leg-sq" style="background:#2a78d6"></span>Our path</span><span class="leg-item"><span class="leg-sq" style="background:#C9A227"></span>SARB QPM</span><span class="leg-item"><span class="leg-sq" style="background:#e34948"></span>Taylor</span></div><div style="position:relative;height:96px"><canvas id="repoC"></canvas></div>
+    <div class="note">Our inertial model (ρ=0.963) holds near 7.25%; the SARB's own QPM (Nov) eases to 6.57% by Q3’27. The red Taylor line now uses the SARB's 3% target — so it reads hawkish with inflation ~5%, yet the SARB eases anyway on expected disinflation. The gap is judgment vs a mechanical rule. Direction skill ~63% vs ~61% hold.</div>
+  </div>
+</div>
+
+<div class="row3">
+  <div class="panel"><div class="ptitle">Sector contributions to GDP (y/y × weight)</div>
+    <div class="cpi-stack"><div class="cpi-row"><span class="cpi-name">finance</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:100%;background:#2a78d6"></div></div><span class="cpi-val">+0.51pp</span></div><div class="cpi-row"><span class="cpi-name">government</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:74%;background:#2a78d6"></div></div><span class="cpi-val">+0.38pp</span></div><div class="cpi-row"><span class="cpi-name">transport</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:41%;background:#2a78d6"></div></div><span class="cpi-val">+0.21pp</span></div><div class="cpi-row"><span class="cpi-name">agriculture</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:10%;background:#2a78d6"></div></div><span class="cpi-val">+0.05pp</span></div><div class="cpi-row"><span class="cpi-name">trade</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:8%;background:#2a78d6"></div></div><span class="cpi-val">+0.04pp</span></div><div class="cpi-row"><span class="cpi-name">construction</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:2%;background:#e34948"></div></div><span class="cpi-val">-0.01pp</span></div><div class="cpi-row"><span class="cpi-name">mining</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:9%;background:#e34948"></div></div><span class="cpi-val">-0.05pp</span></div><div class="cpi-row"><span class="cpi-name">electricity</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:13%;background:#e34948"></div></div><span class="cpi-val">-0.07pp</span></div><div class="cpi-row"><span class="cpi-name">manufacturing</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:77%;background:#e34948"></div></div><span class="cpi-val">-0.39pp</span></div></div></div>
+  <div class="panel"><div class="ptitle">Global &amp; external drivers</div>
+    <div class="sec-head">Model data</div><div class="glob-grid"><div class="g-item"><span class="g-name">US 10yr</span><span class="g-val">4.99%</span></div><div class="g-item"><span class="g-name">SA 10yr</span><span class="g-val">8.94%</span></div><div class="g-item"><span class="g-name">SA–US spread</span><span class="g-val">395bp</span></div><div class="g-item"><span class="g-name">FX reserves</span><span class="g-val">$75bn</span></div><div class="g-item"><span class="g-name">Gold</span><span class="g-val">$4319</span></div><div class="g-item"><span class="g-name">Platinum</span><span class="g-val">$1784</span></div><div class="g-item"><span class="g-name">Brent</span><span class="g-val">$108</span></div><div class="g-item"><span class="g-name">Coal</span><span class="g-val">$98</span></div><div class="g-item"><span class="g-name">Eskom EAF</span><span class="g-val">65.1%</span></div></div>
+    <div class="sec-head">External inputs <span class="ext-tag">analyst-supplied</span></div><div class="glob-grid"><div class="g-item g-ext"><span class="g-name">Terms of trade <span class="ext-tag">ext</span></span><span class="g-val">100.4</span></div><div class="g-item g-ext"><span class="g-name">China GDP <span class="ext-tag">ext</span></span><span class="g-val">4.5%</span></div><div class="g-item g-ext"><span class="g-name">World GDP <span class="ext-tag">ext</span></span><span class="g-val">3.2%</span></div><div class="g-item g-ext"><span class="g-name">US Fed rate <span class="ext-tag">ext</span></span><span class="g-val">4.5%</span></div><div class="g-item g-ext"><span class="g-name">US growth <span class="ext-tag">ext</span></span><span class="g-val">2.0%</span></div><div class="g-item g-ext"><span class="g-name">Credit rating <span class="ext-tag">ext</span></span><span class="g-val">BB (positive (S&amp;P, Moody&#x27;s); stable (Fitch))</span></div></div>
+    <div class="sec-head">Next data releases</div><div class="glob-grid"><div class="g-item"><span class="g-name">CPI inflation</span><span class="g-val">12-17</span></div><div class="g-item"><span class="g-name">Retail sales</span><span class="g-val">12-17</span></div><div class="g-item"><span class="g-name">Trade balance (SARS)</span><span class="g-val">12-30</span></div><div class="g-item"><span class="g-name">M3 &amp; private credit (SARB)</span><span class="g-val">12-30</span></div><div class="g-item"><span class="g-name">BER PMI (manufacturing)</span><span class="g-val">01-01</span></div><div class="g-item"><span class="g-name">Mining &amp; manufacturing production</span><span class="g-val">01-12</span></div></div>
+  </div>
+  <div class="panel"><div class="ptitle">Risk monitor</div><div class="risk-row risk-crit"><span>Unemployment</span><span>33.7%</span></div><div class="risk-row risk-warn"><span>Public debt / GDP</span><span>78.2%</span></div><div class="risk-row risk-warn"><span>CPI vs target</span><span>5.4% · above 2-4% (3% tgt)</span></div><div class="risk-row risk-ok"><span>Current account</span><span>-2.6% · deficit</span></div><div class="risk-row risk-ok"><span>FX reserves</span><span>$75bn</span></div></div>
+</div>
+
+<div class="row4"><div class="panel"><div class="ptitle">Sovereign credit ratings — history (notch; 12 = investment-grade floor)</div><div class="leg-row"><span class="leg-item"><span class="leg-sq" style="background:#2a78d6"></span>S&amp;P</span><span class="leg-item"><span class="leg-sq" style="background:#1baf7a"></span>Moody's</span><span class="leg-item"><span class="leg-sq" style="background:#eda100"></span>Fitch</span><span class="leg-item"><span class="leg-sq" style="background:#e34948"></span>IG floor</span></div><div style="position:relative;height:160px"><canvas id="ratingC"></canvas></div><div class="note">Current: S&P BB (Positive) · Moody's Ba2 (Positive) · Fitch BB (Stable). Two notches below investment grade after the 2025–26 upgrades (SA's first in ~21 years). Tracked in DB: SA_RATING_SP/MOODYS/FITCH.</div></div></div>
+
+<div class="row5"><div class="panel"><div class="ptitle">Rand / USD</div><div class="mini-val">R16.85</div><div style="position:relative;height:66px"><canvas id="mini_USDZAR"></canvas></div><div class="note">history &amp; latest — not a forecast</div></div><div class="panel"><div class="ptitle">Brent crude</div><div class="mini-val">$108</div><div style="position:relative;height:66px"><canvas id="mini_BRENT_CRUDE"></canvas></div><div class="note">history &amp; latest — not a forecast</div></div><div class="panel"><div class="ptitle">Unemployment</div><div class="mini-val">33.7%</div><div style="position:relative;height:66px"><canvas id="mini_UNEMPLOYMENT_RATE"></canvas></div><div class="note">history &amp; latest — not a forecast</div></div><div class="panel"><div class="ptitle">Repo rate</div><div class="mini-val">7.25%</div><div style="position:relative;height:66px"><canvas id="mini_REPO_RATE"></canvas></div><div class="note">history &amp; latest — not a forecast</div></div></div>
+
+<div class="footer">Model outputs are vintage-correct and ex-COVID-robust. Panels tagged <span class="ext-tag">ext</span> are analyst/external inputs from <code>external_inputs.json</code>, not model forecasts. GDP shown as q/q SAAR (the model's skill metric); the KPI GDP is the latest y/y actual.</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const FAN={"labels": ["2024-07", "2024-10", "2025-01", "2025-04", "2025-07", "2025-10", "2026-01", "2026-04", "2026-07", "2026-10", "2027-01", "2027-04", "2027-07", "2027-10", "2028-01", "2028-04"], "actual": [-1.1567728264969657, 1.6047377859314205, 0.20196958328162484, 3.237290718041974, 1.2016238857868622, 1.4983523295994061, 2.198960862332866, -0.96, null, null, null, null, null, null, null, null], "median": [null, null, null, null, null, null, null, -0.96, 2.8971359564398917, 1.2622947150952097, 1.9552197025950822, 1.661524494669711, 1.786006764344454, 1.733245142618188, 1.7556080761866335, 1.7461295806168557], "lo50": [null, null, null, null, null, null, null, -0.96, 1.278250519315215, -0.4960023435419392, 0.17303286342068191, -0.1249202336107691, -0.0012018083688638548, -0.05410061827918344, -0.031762329114834564, -0.041245251955187134], "hi50": [null, null, null, null, null, null, null, -0.96, 4.516021393564569, 3.0205917737323587, 3.7374065417694826, 3.4479692229501913, 3.5732153370577717, 3.5205909035155596, 3.5429784814881016, 3.533504413188899], "lo90": [null, null, null, null, null, null, null, -0.96, -1.0508323986770556, -3.0256561103343627, -2.3909910190623993, -2.695069921265889, -2.5724504354422573, -2.625546617352289, -2.603243783977021, -2.6127330763108736], "hi90": [null, null, null, null, null, null, null, -0.96, 6.845104311556839, 5.550245540524782, 6.301430424252564, 6.0181189106053115, 6.144463964131165, 6.092036902588665, 6.114459936350288, 6.104992237544585]};
+function band(lo,hi,col){return[{data:hi,fill:'+1',backgroundColor:col,borderWidth:0,pointRadius:0,tension:.3},{data:lo,fill:false,borderWidth:0,pointRadius:0,tension:.3}];}
+new Chart(document.getElementById('fanC'),{type:'line',data:{labels:FAN.labels,datasets:[
+ ...band(FAN.lo90,FAN.hi90,'rgba(181,212,244,.30)'),...band(FAN.lo50,FAN.hi50,'rgba(42,120,214,.20)'),
+ {data:FAN.actual,borderColor:'#888780',borderWidth:1.5,borderDash:[4,3],pointRadius:0,tension:.3},
+ {data:FAN.median,borderColor:'#2a78d6',borderWidth:2.5,pointRadius:2,tension:.3}]},
+ options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+ scales:{x:{ticks:{font:{size:8},maxRotation:0,autoSkip:true,maxTicksLimit:7},grid:{display:false}},
+ y:{ticks:{font:{size:8},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,.06)'}}}}});
+const CFAN={"labels": ["2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05", "2027-06", "2027-07", "2027-08"], "actual": [3.0, 3.5, 3.3, 3.4, 3.6, 3.5, 3.6, 3.5, 3.0, 3.1, 4.0, 4.5, 5.0, 4.3, 4.4, 4.5, 5.2, 5.4, null, null, null, null, null, null, null, null, null], "head": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 5.4, 4.88, 5.14, 5.26, 5.24, 4.57, 4.3, 4.19, 4.5, 4.66], "core": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 3.84, 3.87, 3.91, 3.96, 4.02, 4.07, 4.08, 4.09, 4.08], "lo": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 5.4, 4.45, 4.53, 4.51, 4.38, 3.61, 3.25, 3.05, 3.28, 3.37], "hi": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 5.4, 5.31, 5.75, 6.0, 6.11, 5.54, 5.36, 5.33, 5.72, 5.95]};
+if(CFAN){
+ new Chart(document.getElementById('cpiC'),{type:'line',data:{labels:CFAN.labels,datasets:[
+  {data:CFAN.hi,fill:'+1',backgroundColor:'rgba(237,161,0,.18)',borderWidth:0,pointRadius:0,tension:.3},
+  {data:CFAN.lo,fill:false,borderWidth:0,pointRadius:0,tension:.3},
+  {data:CFAN.actual,borderColor:'#888780',borderWidth:1.5,borderDash:[4,3],pointRadius:0,tension:.3},
+  {data:CFAN.head,borderColor:'#eda100',borderWidth:2.5,pointRadius:1.5,tension:.3},
+  {data:CFAN.core,borderColor:'#1baf7a',borderWidth:1.5,pointRadius:0,tension:.3}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+  scales:{x:{ticks:{font:{size:8},maxRotation:0,autoSkip:true,maxTicksLimit:8},grid:{display:false}},
+  y:{ticks:{font:{size:8},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,.06)'}}}}});
+}
+const FCI=[0.08, 0.18, 0.08, -0.16, -0.11, -0.38, -0.57, 0.06, 0.47, 0.28, 0.28, -1.07, -0.62, -1.04, -0.05, -0.44];
+new Chart(document.getElementById('fciC'),{type:'line',data:{labels:FCI.map((_,i)=>i),datasets:[
+ {data:FCI,borderColor:'#e87ba4',borderWidth:2,pointRadius:0,tension:.3,fill:true,backgroundColor:'rgba(232,123,164,.1)'},
+ {data:FCI.map(()=>0),borderColor:'#ccc',borderWidth:1,borderDash:[4,3],pointRadius:0}]},
+ options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+ scales:{x:{display:false},y:{ticks:{font:{size:8}},grid:{color:'rgba(0,0,0,.06)'}}}}});
+const RFAN={"labels": ["2025-07", "2025-09", "2025-11", "2026-01", "2026-03", "2026-05", "2026-09", "2026-11", "2027-01", "2027-03", "2027-05", "2027-07", "2027-09", "2027-11"], "actual": [7.0, 7.0, 6.75, 6.75, 6.75, 7.0, 7.25, 7.25, null, null, null, null, null, null], "level": [null, null, null, null, null, null, null, 7.25, 7.203, 7.208, 7.163, 7.173, 7.181, 7.162], "taylor": [null, null, null, null, null, null, null, null, 8.28, 8.43, 7.02, 7.32, 7.59, 6.97], "qpm": [null, null, null, null, null, null, null, 7.15, 6.89, null, 6.7, 6.57, null, null], "lo": [null, null, null, null, null, null, null, 7.25, 6.82, 6.67, 6.5, 6.41, 6.33, 6.23], "hi": [null, null, null, null, null, null, null, 7.25, 7.58, 7.75, 7.82, 7.93, 8.03, 8.1]};
+if(RFAN){
+ new Chart(document.getElementById('repoC'),{type:'line',data:{labels:RFAN.labels,datasets:[
+  {data:RFAN.hi,fill:'+1',backgroundColor:'rgba(42,120,214,.14)',borderWidth:0,pointRadius:0,tension:.2},
+  {data:RFAN.lo,fill:false,borderWidth:0,pointRadius:0,tension:.2},
+  {data:RFAN.actual,borderColor:'#1F3864',borderWidth:2,pointRadius:0,stepped:true},
+  {data:RFAN.level,borderColor:'#2a78d6',borderWidth:2,pointRadius:1.5,tension:.2},
+  {data:RFAN.qpm,borderColor:'#C9A227',borderWidth:2,pointRadius:2.5,spanGaps:true,tension:.2},
+  {data:RFAN.taylor,borderColor:'#e34948',borderWidth:1.5,borderDash:[4,3],pointRadius:0,tension:.2}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+  scales:{x:{ticks:{font:{size:7},maxRotation:0,autoSkip:true,maxTicksLimit:7},grid:{display:false}},
+  y:{ticks:{font:{size:7},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,.06)'}}}}});
+}
+const MINI={"USDZAR": {"labels": ["2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"], "values": [18.4291, 18.2453, 18.035, 17.5948, 17.5848, 17.9379, 18.2182, 18.7131, 18.4784, 18.2636, 18.9124, 18.1222, 17.8198, 17.7702, 17.6957, 17.4252, 17.2722, 17.2297, 16.8327, 16.2625, 15.9937, 16.7494, 16.5539, 16.4886, 16.3886, 16.3082, 16.17, 16.22, 16.5725, 16.853], "color": "#888780"}, "BRENT_CRUDE": {"labels": ["2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10"], "values": [83.05, 82.92, 84.05, 79.02, 73.06, 75.27, 73.51, 73.23, 78.19, 75.19, 71.74, 66.93, 64.09, 69.85, 69.56, 67.24, 67.61, 63.98, 63.69, 61.81, 64.59, 69.41, 99.41, 102.81, 103.84, 84.49, 83.7341, 88.0686, 102.0181, 108.413], "color": "#4a3aa7"}, "UNEMPLOYMENT_RATE": {"labels": ["2022-10", "2023-01", "2023-04", "2023-07", "2023-10", "2024-01", "2024-04", "2024-07", "2024-10", "2025-01", "2025-04", "2025-07", "2025-10", "2026-01", "2026-04", "2026-07"], "values": [32.7, 32.9, 32.6, 31.9, 32.1, 32.9, 33.5, 32.1, 31.9, 32.9, 33.2, 31.9, 31.4, 32.7, 33.6, 33.7], "color": "#e34948"}, "REPO_RATE": {"labels": ["2022-11", "2023-01", "2023-03", "2023-05", "2023-07", "2023-09", "2023-11", "2024-01", "2024-03", "2024-05", "2024-07", "2024-09", "2024-11", "2025-01", "2025-03", "2025-05", "2025-07", "2025-09", "2025-11", "2026-01", "2026-03", "2026-05", "2026-09", "2026-11"], "values": [7.0, 7.25, 7.75, 8.25, 8.25, 8.25, 8.25, 8.25, 8.25, 8.25, 8.25, 8.0, 7.75, 7.5, 7.5, 7.25, 7.0, 7.0, 6.75, 6.75, 6.75, 7.0, 7.25, 7.25], "color": "#1F3864"}};
+Object.entries(MINI).forEach(([sid,m])=>{
+ new Chart(document.getElementById('mini_'+sid),{type:'line',data:{labels:m.labels,datasets:[
+  {data:m.values,borderColor:m.color,borderWidth:2,pointRadius:0,tension:.3,fill:true,backgroundColor:'rgba(31,56,100,.06)'}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+  scales:{x:{display:false},y:{ticks:{font:{size:7},maxTicksLimit:4},grid:{color:'rgba(0,0,0,.05)'}}}}});
+});
+const RAT={"labels": ["2016-12", "2017-04", "2017-04", "2017-06", "2017-11", "2018-03", "2019-07", "2019-11", "2019-11", "2020-03", "2020-04", "2020-04", "2020-11", "2021-12", "2022-04", "2022-05", "2023-03", "2024-12", "2025-11", "2026-05", "2026-06"], "sp": [12.0, 11.0, 11.0, 11.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 9.0, 9.0, 9.0, 9.0, 9.0, 9.0, 9.0, 10.0, 10.0, 10.0], "moodys": [null, null, null, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 11.0, 11.0, 11.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0], "fitch": [null, null, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 10.0, 10.0, 9.0, 9.0, 9.0, 9.0, 9.0, 9.0, 9.0, 9.0, 10.0], "current": {"S&P": "BB (Positive)", "Moody's": "Ba2 (Positive)", "Fitch": "BB (Stable)"}};
+if(RAT){
+ const rstep=(d,c)=>({data:d,borderColor:c,borderWidth:2,pointRadius:1.5,stepped:true,spanGaps:true,tension:0});
+ new Chart(document.getElementById('ratingC'),{type:'line',data:{labels:RAT.labels,datasets:[
+  rstep(RAT.sp,'#2a78d6'),rstep(RAT.moodys,'#1baf7a'),rstep(RAT.fitch,'#eda100'),
+  {data:RAT.labels.map(()=>12),borderColor:'#e34948',borderWidth:1,borderDash:[5,3],pointRadius:0}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+  scales:{x:{ticks:{font:{size:8},maxRotation:0,autoSkip:true,maxTicksLimit:8},grid:{display:false}},
+  y:{min:8,max:13,ticks:{font:{size:8},stepSize:1,callback:v=>(({13:'BBB/Baa2',12:'BBB-/Baa3',11:'BB+/Ba1',10:'BB/Ba2',9:'BB-/Ba3',8:'B+/B1'})[v]||v)},grid:{color:'rgba(0,0,0,.06)'}}}}});
+}
+</script></body></html>
