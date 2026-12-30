@@ -10,13 +10,13 @@ body{background:var(--s0);font-family:Arial,Helvetica,sans-serif;color:var(--ink
 .kpi-bar{position:absolute;top:0;left:0;right:0;height:3px}.kpi-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
 .kpi-val{font-size:20px;font-weight:600}.kpi-delta{font-size:9px;color:var(--muted);margin-top:3px}
 .row1{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;padding:0 12px 8px}
-.row-cm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 12px 8px}
-.commentary{grid-column:3 / 5;background:#f4f8fd;border-color:#bcd6f2}
-.commentary .ptitle{color:#1F3864}
-.cm-ts{font-size:9px;color:#6b7280;margin-bottom:8px;letter-spacing:.3px}
-.cm-line{font-size:10.5px;line-height:1.55;color:#1f2328;margin-bottom:7px}
+.cm-band{margin:0 12px 8px;padding:9px 13px;background:#f4f8fd;border:1px solid #bcd6f2;border-radius:8px}
+.cm-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.cm-title{font-size:10px;font-weight:600;color:#1F3864;text-transform:uppercase;letter-spacing:.4px}
+.cm-ts{font-size:9px;color:#6b7280}
+.cm-body{column-count:2;column-gap:24px}
+.cm-line{font-size:10.5px;line-height:1.5;color:#1f2328;margin-bottom:6px;break-inside:avoid}
 .cm-line b{color:#2a78d6;font-weight:700}
-.commentary .note{color:#6b7280}
 .row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 12px 8px}
 .row3{display:grid;grid-template-columns:1.1fr 1fr 0.9fr;gap:8px;padding:0 12px 8px}
 .row4{padding:0 12px 8px}
@@ -60,6 +60,7 @@ body{background:var(--s0);font-family:Arial,Helvetica,sans-serif;color:var(--ink
 <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
 {"symbols":[{"proName":"FX_IDC:USDZAR","title":"USD/ZAR"},{"proName":"TVC:GOLD","title":"Gold"},{"proName":"TVC:PLATINUM","title":"Platinum"},{"proName":"TVC:UKOIL","title":"Brent"},{"proName":"TVC:SILVER","title":"Silver"}],"showSymbolLogo":true,"colorTheme":"dark","isTransparent":true,"displayMode":"compact","locale":"en"}
 </script></div></div>
+<div class="cm-band"><div class="cm-head"><span class="cm-title">Daily commentary</span><span class="cm-ts">⟳ 30 Dec 2026 · 13:00 · model-generated</span></div><div class="cm-body"><div class="cm-line"><b>Growth</b> is weak — Q3 2026 GDP 1.1% y/y, short of the ~2.5% pace SA needs to start lowering unemployment.</div><div class="cm-line"><b>Inflation</b> 5.4% sits above the top of the SARB's 2–4% band, and our stack sees it easing toward 4.3% by 2027-08 — still above the 3% goal.</div><div class="cm-line"><b>Policy</b> the SARB is on hold at 7.25%; our inertial rule stays flat, but the Bank's own QPM pencils cuts to 6.57% by Q3'27 — a forward-looking easing vs a mechanical rule.</div><div class="cm-line"><b>Rand</b> near R16.85 is a pass-through risk to that inflation path; Brent ~$95 and gold ~$4319 frame the terms-of-trade backdrop.</div><div class="cm-line"><b>Conditions</b> FCI -0.50 — a touch easier than the 2010–19 norm, with resilient credit offsetting currency and spread stress.</div><div class="cm-line"><b>Bottom line</b> Sub-par growth with sticky, above-target inflation — a stagflation-lite backdrop that keeps the SARB cautious. <b>Watch:</b> Unemployment (33.7%).</div></div></div>
 
 <div class="row1">
   <div class="panel">
@@ -114,8 +115,6 @@ body{background:var(--s0);font-family:Arial,Helvetica,sans-serif;color:var(--ink
 </div>
 
 <div class="row4"><div class="panel"><div class="ptitle">Sovereign credit ratings — history (notch; 12 = investment-grade floor)</div><div class="leg-row"><span class="leg-item"><span class="leg-sq" style="background:#2a78d6"></span>S&amp;P</span><span class="leg-item"><span class="leg-sq" style="background:#1baf7a"></span>Moody's</span><span class="leg-item"><span class="leg-sq" style="background:#eda100"></span>Fitch</span><span class="leg-item"><span class="leg-sq" style="background:#e34948"></span>IG floor</span></div><div style="position:relative;height:160px"><canvas id="ratingC"></canvas></div><div class="note">Current: S&P BB (Positive) · Moody's Ba2 (Positive) · Fitch BB (Stable). Two notches below investment grade after the 2025–26 upgrades (SA's first in ~21 years). Tracked in DB: SA_RATING_SP/MOODYS/FITCH.</div></div></div>
-
-<div class="row-cm"><div class="panel commentary"><div class="ptitle">Daily commentary</div><div class="cm-ts">⟳ 30 Dec 2026 · 12:55</div><div class="cm-line"><b>Growth</b> is weak — Q3 2026 GDP 1.1% y/y, short of the ~2.5% pace SA needs to start lowering unemployment.</div><div class="cm-line"><b>Inflation</b> 5.4% sits above the top of the SARB's 2–4% band, and our stack sees it easing toward 4.3% by 2027-08 — still above the 3% goal.</div><div class="cm-line"><b>Policy</b> the SARB is on hold at 7.25%; our inertial rule stays flat, but the Bank's own QPM pencils cuts to 6.57% by Q3'27 — a forward-looking easing vs a mechanical rule.</div><div class="cm-line"><b>Rand</b> near R16.85 is a pass-through risk to that inflation path; Brent ~$95 and gold ~$4319 frame the terms-of-trade backdrop.</div><div class="cm-line"><b>Conditions</b> FCI -0.50 — a touch easier than the 2010–19 norm, with resilient credit offsetting currency and spread stress.</div><div class="cm-line"><b>Bottom line</b> Sub-par growth with sticky, above-target inflation — a stagflation-lite backdrop that keeps the SARB cautious. <b>Watch:</b> Unemployment (33.7%).</div><div class="note">Auto-generated from the latest model data at each build.</div></div></div>
 
 <div class="row5"><div class="panel"><div class="ptitle">Rand / USD</div><div class="mini-val">R16.85</div><div style="position:relative;height:66px"><canvas id="mini_USDZAR"></canvas></div><div class="note">history &amp; latest — not a forecast</div></div><div class="panel"><div class="ptitle">Brent crude</div><div class="mini-val">$95</div><div style="position:relative;height:66px"><canvas id="mini_BRENT_CRUDE"></canvas></div><div class="note">history &amp; latest — not a forecast</div></div><div class="panel"><div class="ptitle">Unemployment</div><div class="mini-val">33.7%</div><div style="position:relative;height:66px"><canvas id="mini_UNEMPLOYMENT_RATE"></canvas></div><div class="note">history &amp; latest — not a forecast</div></div><div class="panel"><div class="ptitle">Repo rate</div><div class="mini-val">7.25%</div><div style="position:relative;height:66px"><canvas id="mini_REPO_RATE"></canvas></div><div class="note">history &amp; latest — not a forecast</div></div></div>
 
