@@ -9,13 +9,13 @@ body{background:var(--s0);font-family:Arial,Helvetica,sans-serif;color:var(--ink
 .kpi{background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;position:relative;overflow:hidden}
 .kpi-bar{position:absolute;top:0;left:0;right:0;height:3px}.kpi-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
 .kpi-val{font-size:20px;font-weight:600}.kpi-delta{font-size:9px;color:var(--muted);margin-top:3px}
-.row1{display:grid;grid-template-columns:1.25fr 1fr 0.95fr;gap:8px;padding:0 12px 8px}
-.commentary{background:#0f2a1e;border-color:#1baf7a}
-.commentary .ptitle{color:#9fe8cb}
-.cm-ts{font-size:9px;color:#6fae95;margin-bottom:7px;letter-spacing:.3px}
-.cm-line{font-size:10px;line-height:1.5;color:#eafff6;margin-bottom:5px}
-.cm-line b{color:#9fe8cb;font-weight:600}
-.commentary .note{color:#6fae95}
+.row1{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 12px 8px}
+.commentary{background:#f4f8fd;border-color:#bcd6f2}
+.commentary .ptitle{color:#1F3864}
+.cm-ts{font-size:9px;color:#6b7280;margin-bottom:8px;letter-spacing:.3px}
+.cm-line{font-size:10.5px;line-height:1.55;color:#1f2328;margin-bottom:7px}
+.cm-line b{color:#2a78d6;font-weight:700}
+.commentary .note{color:#6b7280}
 .row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 12px 8px}
 .row3{display:grid;grid-template-columns:1.1fr 1fr 0.9fr;gap:8px;padding:0 12px 8px}
 .row4{padding:0 12px 8px}
@@ -76,7 +76,7 @@ body{background:var(--s0);font-family:Arial,Helvetica,sans-serif;color:var(--ink
     <div class="cpi-stack"><div class="cpi-row"><span class="cpi-name">Food &amp; bev</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:5%;background:#2a78d6"></div></div><span class="cpi-val">1.2%</span><span class="cpi-driver">Agri + rand</span></div><div class="cpi-row"><span class="cpi-name">Fuel &amp; energy</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:100%;background:#2a78d6"></div></div><span class="cpi-val">27.9%</span><span class="cpi-driver">Brent + USD/ZAR</span></div><div class="cpi-row"><span class="cpi-name">Administered</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:52%;background:#2a78d6"></div></div><span class="cpi-val">13.0%</span><span class="cpi-driver">NERSA tariffs</span></div><div class="cpi-row"><span class="cpi-name">Core tradables</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:7%;background:#2a78d6"></div></div><span class="cpi-val">1.7%</span><span class="cpi-driver">Import passthru</span></div><div class="cpi-row"><span class="cpi-name">Core non-tradables</span><div class="cpi-bar-bg"><div class="cpi-fill" style="width:20%;background:#2a78d6"></div></div><span class="cpi-val">4.9%</span><span class="cpi-driver">Demand / wages</span></div></div>
     <div class="note">Forecast from 2026-11 · Conditional on drivers (rand, Brent, fuel levy, global PPI, PMI, repo) held flat; 80% bands = stack ex-COVID OOS RMSE × sqrt(horizon).</div>
   </div>
-  <div class="panel commentary"><div class="ptitle">Daily commentary</div><div class="cm-ts">⟳ 30 Dec 2026 · 12:27</div><div class="cm-line"><b>Growth</b> Q3 2026 GDP 1.1% y/y — subdued.</div><div class="cm-line"><b>Inflation</b> 5.4% — above the SARB's 3% target (2–4% band), forecast easing to 4.3% by 2027-08.</div><div class="cm-line"><b>Policy</b> repo 7.25%; our model holds, the SARB's QPM eases to 6.57% by Q3'27.</div><div class="cm-line"><b>Markets</b> rand R16.85, Brent $95, gold $4319.</div><div class="cm-line"><b>Conditions</b> FCI -0.50 — looser than the 2010–19 norm.</div><div class="cm-line"><b>Watch</b> Unemployment: 33.7%.</div><div class="note">Auto-generated from the latest model data at each build.</div></div>
+  <div class="panel commentary"><div class="ptitle">Daily commentary</div><div class="cm-ts">⟳ 30 Dec 2026 · 12:49</div><div class="cm-line"><b>Growth</b> is weak — Q3 2026 GDP 1.1% y/y, short of the ~2.5% pace SA needs to start lowering unemployment.</div><div class="cm-line"><b>Inflation</b> 5.4% sits above the top of the SARB's 2–4% band, and our stack sees it easing toward 4.3% by 2027-08 — still above the 3% goal.</div><div class="cm-line"><b>Policy</b> the SARB is on hold at 7.25%; our inertial rule stays flat, but the Bank's own QPM pencils cuts to 6.57% by Q3'27 — a forward-looking easing vs a mechanical rule.</div><div class="cm-line"><b>Rand</b> near R16.85 is a pass-through risk to that inflation path; Brent ~$95 and gold ~$4319 frame the terms-of-trade backdrop.</div><div class="cm-line"><b>Conditions</b> FCI -0.50 — a touch easier than the 2010–19 norm, with resilient credit offsetting currency and spread stress.</div><div class="cm-line"><b>Bottom line</b> Sub-par growth with sticky, above-target inflation — a stagflation-lite backdrop that keeps the SARB cautious. <b>Watch:</b> Unemployment (33.7%).</div><div class="note">Auto-generated from the latest model data at each build.</div></div>
 </div>
 
 <div class="row2">
